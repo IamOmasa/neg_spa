@@ -5,7 +5,7 @@
       subtitle="At NeG AgriTechnologies we work tirelessly to provide best agriculture services and provide cutting edge solutions that optimize production."
       buttonText="Learn More"
       buttonLink="/services"
-      backgroundImage="./kik-farm-open-field.jpeg"
+      backgroundImage="./kik-farm-8.jpg"
     />
 
     <section v-if="blogPosts && blogPosts.length > 0" class="blog-carousel-section">
