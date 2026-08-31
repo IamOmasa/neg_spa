@@ -145,9 +145,9 @@ export default {
         { id: 3, title: 'Vision', text: 'To be the Leading company in providing Smart agriculture services, solutions and technology in the World.', icon: 'EyeIcon' }
       ],
       services: [
-        { id: 1, title: 'Irrigation Systems', description: 'Modern irrigation solutions and farm structures for optimal water management.', image: './public/swtm1.jpeg' },
-        { id: 2, title: 'Farm Management', description: 'Professional farm management services to maximize your agricultural productivity.', image: './public/gnh4.jpeg' },
-        { id: 3, title: 'Extension Services', description: 'Expert guidance and support to help you implement best farming practices.', image: './public/gnh3.jpeg' }
+        { id: 1, title: 'Irrigation Systems', description: 'Modern irrigation solutions and farm structures for optimal water management.', image: '/modern-agric.jpg' },
+        { id: 2, title: 'Farm Management', description: 'Professional farm management services to maximize your agricultural productivity.', image: '/gnh4.jpeg' },
+        { id: 3, title: 'Extension Services', description: 'Expert guidance and support to help you implement best farming practices.', image: '/gnh3.jpeg' }
       ]
     }
   },
