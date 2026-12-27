@@ -27,16 +27,5 @@ In `content`:
 - Photos inserted directly after each other become a gallery. One photo alone is shown large.
 - The photo's **description** is its caption. If that is empty its **title** is used, unless it is a file name.
 
-## Move the built-in stories into Contentful
-
-Eleven KIK Farm stories ship with the code (`src/data/builtInStories.js`) and are shown next to the Contentful ones. To
-edit them in Contentful, import them once:
-
-1. In Contentful create a personal access token (a Content Management API token) and put it in your local `.env` as
-   `CONTENTFUL_MANAGEMENT_TOKEN`. Keep it secret.
-2. Run `npm run stories:import -- --dry-run` and check the list.
-3. Run `npm run stories:import`. It uploads the photos and publishes the stories. Stories already there are not touched.
-4. Set `showBuiltInStories: false` in `src/config/site.js` and deploy.
-
-From then on Contentful decides everything. If a visitor's connection to Contentful fails, the built-in stories are
-shown so the page is not empty.
+The eleven original KIK Farm stories are in Contentful too. The copy in `src/data/builtInStories.js` is only a backup,
+shown when a visitor cannot reach Contentful.

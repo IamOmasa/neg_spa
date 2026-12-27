@@ -67,7 +67,7 @@ export async function loadStories() {
     }
   } else {
     failed = true
-    console.warn('Contentful is not configured. See .env.example.')
+    console.warn('Contentful is not configured. See README.md.')
   }
 
   const slugs = new Set(published.map((story) => story.slug))

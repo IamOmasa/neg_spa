@@ -35,20 +35,21 @@
         <SectionHeading eyebrow="All projects" title="Browse by type" />
         <div class="filters" role="group" aria-label="Filter projects">
           <button
-            v-for="filter in projectFilters"
-            :key="filter.key"
+            v-for="category in categories"
+            :key="category"
             type="button"
-            :aria-pressed="filter.key === active"
-            @click="active = filter.key"
+            :aria-pressed="category === active"
+            @click="active = category"
           >
-            {{ filter.label }}
+            {{ category }}
           </button>
         </div>
 
-        <div class="grid projects">
-          <article v-for="project in visible" :key="project.title" class="card">
+        <p v-if="loading" class="lead" role="status">Loading projects…</p>
+        <div v-else class="grid projects">
+          <article v-for="project in visible" :key="project.id" class="card">
             <div class="card-photo">
-              <AppImage v-if="project.image" :name="project.image" />
+              <AppImage v-if="project.photo" :source="project.photo" />
               <div v-else class="cover" aria-hidden="true">{{ project.title }}</div>
             </div>
             <div class="card-body">
@@ -64,12 +65,12 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import AppImage from '@/components/AppImage.vue'
 import PageHeader from '@/components/PageHeader.vue'
 import SectionHeading from '@/components/SectionHeading.vue'
 import { usePageMeta } from '@/composables/usePageMeta'
-import { projectFilters, projects } from '@/data/projects'
+import { loadProjects } from '@/services/projects'
 
 usePageMeta({
   title: 'Projects',
@@ -104,10 +105,24 @@ const greenhouses = [
   'English cucumber, melon, cherry tomato',
 ]
 
-const active = ref('all')
+const ALL = 'All projects'
+const projects = ref([])
+const loading = ref(true)
+const active = ref(ALL)
+
+// The filter buttons follow the categories in use, so a new one needs no code.
+const categories = computed(() => [
+  ALL,
+  ...new Set(projects.value.map(({ category }) => category).filter(Boolean)),
+])
 const visible = computed(() =>
-  projects.filter(({ type }) => active.value === 'all' || type === active.value),
+  projects.value.filter(({ category }) => active.value === ALL || category === active.value),
 )
+
+onMounted(async () => {
+  projects.value = await loadProjects()
+  loading.value = false
+})
 </script>
 
 <style scoped>
