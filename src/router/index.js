@@ -1,61 +1,38 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import Home from '../views/Home.vue'
-import About from '../views/About.vue'
-import TeamView from '../views/TeamView.vue'
-import ServicesView from '../views/ServicesView.vue'
-import ContactView from '@/views/ContactView.vue'
-import BlogView from '@/views/BlogView.vue'
-import BlogDetailView from '@/views/BlogDetailView.vue'
+import HomeView from '@/views/HomeView.vue'
 
-const router = createRouter({
+export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
-  // This ensures that when you switch pages, you start at the top
   scrollBehavior(to, from, savedPosition) {
-    if (savedPosition) {
-      return savedPosition
-    } else {
-      return { top: 0 }
-    }
+    if (savedPosition) return savedPosition
+    if (to.hash) return { el: to.hash, top: 90 }
+    // Changing only the ?query (e.g. a filter) keeps the reader's place.
+    return to.path === from.path ? false : { top: 0 }
   },
   routes: [
+    { path: '/', name: 'home', component: HomeView },
+    { path: '/services', name: 'services', component: () => import('@/views/ServicesView.vue') },
+    { path: '/projects', name: 'projects', component: () => import('@/views/ProjectsView.vue') },
+    { path: '/kik-farm', name: 'kik-farm', component: () => import('@/views/KikFarmView.vue') },
+    { path: '/stories', name: 'stories', component: () => import('@/views/StoriesView.vue') },
     {
-      path: '/',
-      name: 'home',
-      component: Home,
+      path: '/stories/:slug',
+      name: 'story',
+      component: () => import('@/views/StoryView.vue'),
+      props: true,
     },
+    { path: '/about', name: 'about', component: () => import('@/views/AboutView.vue') },
+    { path: '/team', name: 'team', component: () => import('@/views/TeamView.vue') },
+    { path: '/contact', name: 'contact', component: () => import('@/views/ContactView.vue') },
+
+    // Links to the old blog keep working.
+    { path: '/blog', redirect: '/stories' },
+    { path: '/blog/:slug', redirect: ({ params }) => ({ name: 'story', params }) },
+
     {
-      path: '/about',
-      name: 'about',
-      component: About,
-    },
-    {
-      path: '/team',
-      name: 'team',
-      component: TeamView,
-    },
-    {
-      path: '/services',
-      name: 'services',
-      component: ServicesView,
-    },
-    {
-      path: '/contact',
-      name: 'contact',
-      component: ContactView,
-    },
-    // --- BLOG ROUTES ---
-    {
-      path: '/blog',
-      name: 'blog',
-      component: BlogView,
-    },
-    {
-      path: '/blog/:slug', // Dynamic route for individual posts
-      name: 'blog-detail',
-      component: BlogDetailView,
-      props: true // Allows passing the slug as a prop if needed
+      path: '/:pathMatch(.*)*',
+      name: 'not-found',
+      component: () => import('@/views/NotFoundView.vue'),
     },
   ],
 })
-
-export default router

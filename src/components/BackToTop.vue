@@ -1,75 +1,65 @@
 <template>
   <Transition name="fade">
-    <button 
-      v-if="isVisible" 
-      @click="scrollToTop" 
+    <button
+      v-if="visible"
+      type="button"
       class="back-to-top"
       aria-label="Back to top"
+      @click="toTop"
     >
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M18 15l-6-6-6 6"/>
-      </svg>
+      <BaseIcon name="up" />
     </button>
   </Transition>
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue';
+import { onMounted, onUnmounted, ref } from 'vue'
+import BaseIcon from '@/components/BaseIcon.vue'
 
-const isVisible = ref(false);
+const visible = ref(false)
+const update = () => (visible.value = window.scrollY > 900)
 
-const checkScroll = () => {
-  // Show button after scrolling down 400px
-  isVisible.value = window.scrollY > 400;
-};
+const toTop = () => {
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' })
+}
 
-const scrollToTop = () => {
-  window.scrollTo({
-    top: 0,
-    behavior: 'smooth'
-  });
-};
-
-onMounted(() => {
-  window.addEventListener('scroll', checkScroll);
-});
-
-onUnmounted(() => {
-  window.removeEventListener('scroll', checkScroll);
-});
+onMounted(() => window.addEventListener('scroll', update, { passive: true }))
+onUnmounted(() => window.removeEventListener('scroll', update))
 </script>
 
 <style scoped>
 .back-to-top {
   position: fixed;
-  bottom: 30px;
-  right: 30px;
-  width: 50px;
-  height: 50px;
-  background-color: #4caf50;
-  color: white;
-  border: none;
-  border-radius: 50%;
+  right: 20px;
+  bottom: 20px;
+  z-index: 44;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--lime);
+  color: var(--forest);
+  box-shadow: 0 6px 18px rgba(8, 37, 28, 0.25);
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-  z-index: 999;
-  transition: transform 0.2s, background-color 0.2s;
 }
 
-.back-to-top:hover {
-  background-color: #3d8b40;
-  transform: translateY(-5px);
+@media (max-width: 1100px) {
+  .back-to-top {
+    right: 14px;
+    bottom: calc(82px + env(safe-area-inset-bottom));
+  }
 }
 
-/* Vue Fade Transition */
-.fade-enter-active, .fade-leave-active {
-  transition: opacity 0.3s, transform 0.3s;
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s;
 }
-.fade-enter-from, .fade-leave-to {
+
+.fade-enter-from,
+.fade-leave-to {
   opacity: 0;
-  transform: translateY(20px);
 }
 </style>

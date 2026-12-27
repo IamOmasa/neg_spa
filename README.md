@@ -1,44 +1,33 @@
-# neg_spa
+# NeG AgriTechnologies website
 
-This template should help get you started developing with Vue 3 in Vite.
+The site at [neg-agritech.com](https://neg-agritech.com), built with Vue 3, Vue Router and Vite. Stories come from
+Contentful, and the contact form sends through EmailJS or WhatsApp.
 
-## Recommended IDE Setup
-
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
-
-## Recommended Browser Setup
-
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+## Run it
 
 ```sh
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
+cp .env.example .env   # then fill in the keys
 npm run dev
 ```
 
-### Compile and Minify for Production
+`npm run build` writes the site to `dist/`. `npm run lint` and `npm run format` tidy the code.
 
-```sh
-npm run build
-```
+The hosting dashboard needs the same `VITE_…` variables as `.env.example`, and must serve `index.html` for unknown
+paths so links such as `/stories/our-first-greenhouse` open directly.
 
-### Lint with [ESLint](https://eslint.org/)
+## Where to change things
 
-```sh
-npm run lint
-```
+| To change                                    | Edit                                               |
+| -------------------------------------------- | -------------------------------------------------- |
+| Stories                                      | Contentful, see [docs/STORIES.md](docs/STORIES.md) |
+| Phone, email, app link                       | `src/config/site.js`                               |
+| Menu                                         | `src/config/navigation.js`                         |
+| Services, products, projects, team, timeline | `src/data/`                                        |
+| Colours and fonts                            | `src/styles/tokens.css`                            |
+| Page layout                                  | `src/views/`, shared parts in `src/components/`    |
+
+## Photos
+
+`<AppImage name="gh-done" />` uses `public/img/gh-done.webp` (1440 px wide) and `gh-done-640.webp` (640 px, for phones),
+so add both sizes. Photos in Contentful are resized automatically.

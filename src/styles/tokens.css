@@ -1,0 +1,38 @@
+/* Brand colours and theme. Change a value here and it changes across the site. */
+:root {
+  --forest: #0e3b2e;
+  --forest-deep: #08251c;
+  --forest-text: #cfe0d6;
+  --lime: #b8e35a;
+  --lime-tint: rgba(184, 227, 90, 0.25);
+  --sun: #f2b33d;
+  --sun-ink: #2a1d02;
+
+  --bg: #ffffff;
+  --soft: #f3f6f1;
+  --card: #ffffff;
+  --ink: #0f1f19;
+  --mute: #53635b;
+  --line: #e1e8e2;
+  --accent: #0e3b2e;
+
+  --font-body: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Manrope Variable', 'Inter Variable', sans-serif;
+
+  --section: clamp(48px, 6vw, 88px);
+  --radius: 20px;
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1f18;
+    --soft: #10291f;
+    --card: #122d22;
+    --ink: #e9f1ec;
+    --mute: #a8bab0;
+    --line: #21392f;
+    --accent: #b8e35a;
+  }
+}

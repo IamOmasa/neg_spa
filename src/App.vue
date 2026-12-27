@@ -1,44 +1,70 @@
 <template>
-  <div id="app" class="d-flex flex-column min-vh-100">
-    <Navbar />
-    <main class="flex-grow-1">
-      <router-view />
-      <BackToTop />
-    </main>
-    <Footer />
-  </div>
+  <a class="skip-link" href="#main" @click.prevent="focusMain">Skip to content</a>
+  <AppHeader />
+  <main id="main" ref="main" tabindex="-1">
+    <RouterView v-slot="{ Component }">
+      <Transition name="page" mode="out-in">
+        <component :is="Component" />
+      </Transition>
+    </RouterView>
+  </main>
+  <CtaBand v-if="route.name !== 'contact'" />
+  <AppFooter />
+  <AppTabBar />
+  <BackToTop />
 </template>
 
-<script>
-import Navbar from './components/Navbar.vue'
-import Footer from './components/Footer.vue'
-import Hero from './components/Hero.vue';
-import TeamCard from './components/TeamCard.vue';
-import OfferCard from './components/OfferCard.vue';
-import BackToTop from './components/BackToTop.vue';
+<script setup>
+import { ref } from 'vue'
+import { useRoute } from 'vue-router'
+import AppFooter from '@/components/AppFooter.vue'
+import AppHeader from '@/components/AppHeader.vue'
+import AppTabBar from '@/components/AppTabBar.vue'
+import BackToTop from '@/components/BackToTop.vue'
+import CtaBand from '@/components/CtaBand.vue'
 
-export default {
-  name: 'App',
-  components: {
-    Navbar,
-    Footer,
-    Hero,
-    TeamCard,
-    OfferCard,
-    BackToTop
-  }
-}
+const route = useRoute()
+const main = ref(null)
+const focusMain = () => main.value.focus()
 </script>
 
 <style>
-/* Ensure smooth scrolling is enabled globally */
-html {
-  scroll-behavior: smooth;
+main {
+  min-height: 70vh;
 }
 
-body {
-  margin: 0;
-  font-family: 'Inter', sans-serif;
-  -webkit-font-smoothing: antialiased;
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 16px;
+  z-index: 80;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--lime);
+  color: var(--forest);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.page-enter-active {
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.page-leave-active {
+  transition: opacity 0.1s ease;
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.page-leave-to {
+  opacity: 0;
 }
 </style>
