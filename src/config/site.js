@@ -20,5 +20,5 @@ export const site = {
 
   // true  = show the stories in src/data/builtInStories.js next to the Contentful ones
   // false = Contentful only. Switch to false after importing them into Contentful.
-  showBuiltInStories: true,
+  showBuiltInStories: false,
 }
