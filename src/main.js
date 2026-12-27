@@ -1,19 +1,10 @@
-import './assets/main.css'
-
-
 import { createApp } from 'vue'
+import '@fontsource-variable/inter'
+import '@fontsource-variable/manrope'
+import './styles/tokens.css'
+import './styles/base.css'
+import './styles/components.css'
 import App from './App.vue'
 import router from './router'
-import 'bootstrap/dist/css/bootstrap.min.css'
-import 'bootstrap/dist/js/bootstrap.bundle.min.js'
-import 'bootstrap-icons/font/bootstrap-icons.css'
 
-// Global styles (minimal - only variables and overrides)
-import './assets/css/global.css'
-
-
-const app = createApp(App)
-
-app.use(router)
-
-app.mount('#app')
+createApp(App).use(router).mount('#app')

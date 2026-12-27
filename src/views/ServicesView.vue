@@ -1,176 +1,120 @@
 <template>
-  <div class="solutions-page">
-    <nav class="sub-nav">
-      <div class="nav-limiter">
-        <a href="#products">Hardware Products</a>
-        <a href="#services">Professional Services</a>
+  <div>
+    <PageHeader eyebrow="Services" title="From the first survey to the final harvest" image="rig">
+      Practical services delivered by people who run their own farm, backed by smart hardware tested
+      at KIK Farm.
+    </PageHeader>
+
+    <section class="section">
+      <div class="wrap grid" style="--min: 260px">
+        <article v-for="service in services" :key="service.title" class="card">
+          <div class="card-photo"><AppImage :name="service.image" /></div>
+          <div class="card-body">
+            <h2>{{ service.title }}</h2>
+            <p>{{ service.summary }}</p>
+            <ul>
+              <li v-for="point in service.points" :key="point">{{ point }}</li>
+            </ul>
+            <RouterLink class="card-link" :to="inquiry(service.title)"
+              >Request this service →</RouterLink
+            >
+          </div>
+        </article>
+
+        <aside class="panel advice">
+          <h2>Not sure what you need?</h2>
+          <p>
+            Tell us where your farm is, how you get water and what you want to grow. We'll suggest
+            where to start.
+          </p>
+          <RouterLink class="btn btn-lime" to="/contact">Ask our team</RouterLink>
+        </aside>
       </div>
-    </nav>
+    </section>
 
-    <div class="content-limiter">
-      <section id="products" class="offer-section">
-        <header class="section-header">
-          <span class="tag">Smart Hardware</span>
-          <h2>Our Products</h2>
-          <p>Precision tools developed and tested at our KIK Farms laboratory.</p>
-        </header>
-        
-        <div class="grid">
-          <OfferCard 
-            v-for="p in products" 
-            :key="p.title" 
-            :item="p" 
-            @click="openInquiry(p.title)"
-          />
+    <section class="section soft">
+      <div class="wrap">
+        <SectionHeading eyebrow="How we work" title="Four simple steps" />
+        <ol class="grid steps" style="--min: 220px">
+          <li v-for="(step, index) in steps" :key="step.title" class="panel">
+            <span class="number">{{ index + 1 }}</span>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.text }}</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="products" class="section">
+      <div class="wrap">
+        <SectionHeading eyebrow="Smart hardware" title="Products tested at KIK Farm" />
+        <div class="grid" style="--min: 240px">
+          <article v-for="product in products" :key="product.title" class="card">
+            <div class="card-body">
+              <span class="icon-box"><BaseIcon :name="product.icon" /></span>
+              <h3>{{ product.title }}</h3>
+              <p>{{ product.summary }}</p>
+              <RouterLink class="card-link" :to="inquiry(product.title)">Inquire →</RouterLink>
+            </div>
+          </article>
         </div>
-      </section>
-
-      <div class="section-divider"></div>
-
-      <section id="services" class="offer-section">
-        <header class="section-header">
-          <span class="tag">Technical Solutions</span>
-          <h2>Professional Services</h2>
-          <p>Expert consulting and system designs for Tanzanian agriculture.</p>
-        </header>
-        
-        <div class="grid">
-          <OfferCard 
-            v-for="s in services" 
-            :key="s.title" 
-            :item="s" 
-            @click="openInquiry(s.title)"
-          />
-        </div>
-      </section>
-    </div>
-
-    <Teleport to="body">
-      <InquiryModal 
-        v-if="showModal" 
-        :itemName="selectedItem" 
-        @close="showModal = false" 
-      />
-    </Teleport>
+      </div>
+    </section>
   </div>
 </template>
 
 <script setup>
-import { ref } from 'vue';
-import OfferCard from '@/components/OfferCard.vue';
-import InquiryModal from '@/components/InquiryModal.vue';
+import AppImage from '@/components/AppImage.vue'
+import BaseIcon from '@/components/BaseIcon.vue'
+import PageHeader from '@/components/PageHeader.vue'
+import SectionHeading from '@/components/SectionHeading.vue'
+import { usePageMeta } from '@/composables/usePageMeta'
+import { products, services, steps } from '@/data/services'
 
-// State management for Inquiry Modal
-const showModal = ref(false);
-const selectedItem = ref('');
+usePageMeta({
+  title: 'Services',
+  description:
+    'Farm surveys, boreholes and water systems, irrigation, greenhouse and farm management, agronomy and smart hardware in Tanzania.',
+})
 
-const openInquiry = (name) => {
-  selectedItem.value = name;
-  showModal.value = true;
-};
-
-// Data directly from neg-agritech.com/services
-const products = [
-  {
-    title: "NEG Irrigation Controller",
-    type: "product",
-    icon: "🎮",
-    description: "The brain of your farm. Uses advanced algorithms to monitor soil moisture and automate irrigation schedules."
-  },
-  {
-    title: "NEG Soil Moisture Sensor",
-    type: "product",
-    icon: "🌡️",
-    description: "Durable sensors providing real-time moisture data accessible via mobile or web dashboards."
-  },
-  {
-    title: "NEG Soil Moisture Meter",
-    type: "product",
-    icon: "📟",
-    description: "Portable high-accuracy tool for informed decisions on irrigation and fertilization management."
-  }
-];
-
-const services = [
-  {
-    title: "Irrigation Systems Design",
-    type: "service",
-    icon: "📐",
-    description: "Custom-tailored hydraulic designs by our engineers to maximize productivity and minimize water waste."
-  },
-  {
-    title: "Farm Management Services",
-    type: "service",
-    icon: "🗺️",
-    description: "Topographic surveys, aerial imagery, and advanced soil analysis for data-driven farming success."
-  }
-];
+// Opens the contact form with this service already chosen.
+const inquiry = (topic) => ({ path: '/contact', query: { topic } })
 </script>
 
 <style scoped>
-.solutions-page {
-  width: 100%;
-  min-height: 100vh;
-  background-color: #f8fafc;
-  scroll-behavior: smooth;
+.card-body h2 {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
 }
 
-/* Sticky Sub-Nav Settings */
-.sub-nav {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid #e2e8f0;
-  padding: 1rem 0;
-}
-
-.nav-limiter {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 2rem;
+.advice {
   display: flex;
-  gap: 2rem;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 14px;
 }
 
-.nav-limiter a {
-  text-decoration: none;
-  color: #64748b;
-  font-weight: 600;
-  font-size: 0.9rem;
-  transition: color 0.2s;
+.advice h2 {
+  font-size: 26px;
 }
 
-.nav-limiter a:hover { color: #4caf50; }
-
-/* Layout Settings */
-.content-limiter {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 4rem 2rem;
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.offer-section { padding: 2rem 0; }
-
-.section-header { margin-bottom: 3rem; }
-.tag { color: #4caf50; font-weight: 800; font-size: 0.8rem; text-transform: uppercase; }
-h2 { font-size: 2.5rem; color: #0f172a; margin-top: 0.5rem; }
-
-.grid {
+.number {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 2.5rem;
-}
-
-.section-divider {
-  height: 1px;
-  background: #e2e8f0;
-  margin: 4rem 0;
-}
-
-@media (max-width: 768px) {
-  .nav-limiter { justify-content: center; gap: 1rem; }
-  h2 { font-size: 2rem; }
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: var(--lime);
+  color: var(--forest);
+  font-weight: 800;
 }
 </style>

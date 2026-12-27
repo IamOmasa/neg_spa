@@ -1,0 +1,24 @@
+// One place for the details that appear across the site.
+export const site = {
+  name: 'NeG AgriTechnologies',
+  url: 'https://neg-agritech.com',
+  description:
+    'Farm surveys, water systems, smart irrigation, greenhouse and farm management in Tanzania. Proven at KIK Farm, Dodoma.',
+  phones: [
+    { label: '+255 620 157 239', href: 'tel:+255620157239' },
+    { label: '+255 758 907 311', href: 'tel:+255758907311' },
+  ],
+  whatsapp: '255620157239',
+  email: 'info@neg-agritech.com',
+  office: 'Misufini, Morogoro · P.O. Box 3000',
+  farm: 'Dodoma, Tanzania',
+  instagram: {
+    label: '@neg_agritechologies',
+    href: 'https://www.instagram.com/neg_agritechologies/',
+  },
+  kikFarmApp: 'https://morning-dawn-ee10.negagritech.workers.dev',
+
+  // true  = show the stories in src/data/builtInStories.js next to the Contentful ones
+  // false = Contentful only. Switch to false after importing them into Contentful.
+  showBuiltInStories: true,
+}
