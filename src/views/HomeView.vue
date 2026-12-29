@@ -18,7 +18,7 @@
           </p>
           <div class="btn-row">
             <RouterLink class="btn btn-lime" to="/services">Explore services</RouterLink>
-            <RouterLink class="btn btn-ghost" to="/contact">Book a farm assessment</RouterLink>
+            <RouterLink class="btn btn-ghost" to="/quote">Book a farm assessment</RouterLink>
           </div>
         </div>
       </section>
@@ -89,7 +89,7 @@
               <small>{{ service.summary }}</small>
             </span>
           </RouterLink>
-          <RouterLink class="ask" to="/contact">
+          <RouterLink class="ask" to="/quote">
             <span class="icon-box"><BaseIcon name="contact" /></span>
             <span>
               Not sure where to start?

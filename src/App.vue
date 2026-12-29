@@ -8,7 +8,7 @@
       </Transition>
     </RouterView>
   </main>
-  <CtaBand v-if="route.name !== 'contact'" />
+  <CtaBand v-if="!['contact', 'quote'].includes(route.name)" />
   <AppFooter />
   <AppTabBar />
   <BackToTop />

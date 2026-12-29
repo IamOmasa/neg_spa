@@ -15,7 +15,7 @@
             <ul>
               <li v-for="point in service.points" :key="point">{{ point }}</li>
             </ul>
-            <RouterLink class="card-link" :to="inquiry(service.title)"
+            <RouterLink class="card-link" :to="quote(service.title)"
               >Request this service →</RouterLink
             >
           </div>
@@ -27,7 +27,7 @@
             Tell us where your farm is, how you get water and what you want to grow. We'll suggest
             where to start.
           </p>
-          <RouterLink class="btn btn-lime" to="/contact">Ask our team</RouterLink>
+          <RouterLink class="btn btn-lime" to="/quote">Ask our team</RouterLink>
         </aside>
       </div>
     </section>
@@ -54,7 +54,7 @@
               <span class="icon-box"><BaseIcon :name="product.icon" /></span>
               <h3>{{ product.title }}</h3>
               <p>{{ product.summary }}</p>
-              <RouterLink class="card-link" :to="inquiry(product.title)">Inquire →</RouterLink>
+              <RouterLink class="card-link" :to="quote(product.title)">Inquire →</RouterLink>
             </div>
           </article>
         </div>
@@ -77,8 +77,8 @@ usePageMeta({
     'Farm surveys, boreholes and water systems, irrigation, greenhouse and farm management, agronomy and smart hardware in Tanzania.',
 })
 
-// Opens the contact form with this service already chosen.
-const inquiry = (topic) => ({ path: '/contact', query: { topic } })
+// Opens the quote form with this service already chosen.
+const quote = (service) => ({ path: '/quote', query: { service } })
 </script>
 
 <style scoped>

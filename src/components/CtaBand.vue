@@ -5,7 +5,7 @@
         <h2>Ready to start?</h2>
         <p>Book a farm assessment and get practical next steps from our team.</p>
       </div>
-      <RouterLink class="btn btn-lime" to="/contact">Contact NeG →</RouterLink>
+      <RouterLink class="btn btn-lime" to="/quote">Get a quote →</RouterLink>
     </div>
   </div>
 </template>

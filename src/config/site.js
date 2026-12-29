@@ -18,6 +18,10 @@ export const site = {
   },
   kikFarmApp: 'https://morning-dawn-ee10.negagritech.workers.dev',
 
+  // Web app address of the Google Sheet that collects quote requests, see docs/QUOTES.md.
+  // While this is empty, requests are emailed to the team instead.
+  quoteEndpoint: '',
+
   // true  = show the stories in src/data/builtInStories.js next to the Contentful ones
   // false = Contentful only. Switch to false after importing them into Contentful.
   showBuiltInStories: false,

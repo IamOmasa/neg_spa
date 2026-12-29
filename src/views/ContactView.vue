@@ -41,9 +41,12 @@
               </div>
             </li>
           </ul>
+          <RouterLink class="btn btn-forest quote" to="/quote"
+            >Need a price? Get a quote</RouterLink
+          >
         </div>
 
-        <form @submit.prevent="sendEmail">
+        <form class="form" @submit.prevent="sendEmail">
           <div class="pair">
             <label>Full name <input v-model.trim="form.name" autocomplete="name" required /></label>
             <label>
@@ -116,7 +119,7 @@ usePageMeta({
 
 const topics = [...services, ...products].map(({ title }) => title).concat('Partnership', 'Other')
 
-// Service and product links open this page as /contact?topic=…
+// /contact?topic=… opens the form with that topic chosen.
 const { topic } = useRoute().query
 const { form, status, sendEmail, whatsappLink } = useInquiry(
   topics.includes(topic) ? topic : topics[0],
@@ -173,69 +176,13 @@ h2 {
   padding: 2px 0;
 }
 
-form {
-  display: grid;
-  gap: 14px;
-  padding: clamp(20px, 3vw, 34px);
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  background: var(--card);
-}
-
-.pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-
-label {
-  display: grid;
-  gap: 6px;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-input,
-select,
-textarea {
-  width: 100%;
-  min-height: 48px;
-  padding: 12px 14px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--bg);
-  color: var(--ink);
-  font: 16px var(--font-body);
-}
-
-textarea {
-  min-height: 130px;
-  resize: vertical;
-}
-
-.notice {
-  padding: 14px;
-  border-radius: 12px;
-  background: var(--lime-tint);
-}
-
-.problem {
-  background: rgba(242, 179, 61, 0.22);
+.quote {
+  margin-top: 16px;
 }
 
 @media (max-width: 860px) {
   .columns {
     grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 520px) {
-  .pair {
-    grid-template-columns: 1fr;
-  }
-
-  .btn-row .btn {
-    flex: 1 1 100%;
   }
 }
 </style>

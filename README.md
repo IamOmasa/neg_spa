@@ -23,6 +23,7 @@ paths so links such as `/stories/our-first-greenhouse` open directly.
 | ---------------------------------- | ---------------------------------------------------- |
 | Stories                            | Contentful, see [docs/STORIES.md](docs/STORIES.md)   |
 | Projects                           | Contentful, see [docs/PROJECTS.md](docs/PROJECTS.md) |
+| Quote requests                     | See [docs/QUOTES.md](docs/QUOTES.md)                 |
 | Phone, email, app link             | `src/config/site.js`                                 |
 | Menu                               | `src/config/navigation.js`                           |
 | Services, products, team, timeline | `src/data/`                                          |

@@ -17,7 +17,7 @@
       </nav>
 
       <div class="actions">
-        <RouterLink class="btn btn-sun quote" to="/contact">Get a quote</RouterLink>
+        <RouterLink class="btn btn-sun quote" to="/quote">Get a quote</RouterLink>
         <button
           class="btn btn-line menu-button"
           type="button"

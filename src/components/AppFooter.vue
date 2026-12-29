@@ -25,6 +25,7 @@
           <li v-for="item in mainNav" :key="item.to">
             <RouterLink :to="item.to">{{ item.label }}</RouterLink>
           </li>
+          <li><RouterLink to="/quote">Get a quote</RouterLink></li>
           <li><RouterLink to="/team">Team</RouterLink></li>
         </ul>
       </div>

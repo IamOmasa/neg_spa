@@ -23,6 +23,7 @@ export default createRouter({
     },
     { path: '/about', name: 'about', component: () => import('@/views/AboutView.vue') },
     { path: '/team', name: 'team', component: () => import('@/views/TeamView.vue') },
+    { path: '/quote', name: 'quote', component: () => import('@/views/QuoteView.vue') },
     { path: '/contact', name: 'contact', component: () => import('@/views/ContactView.vue') },
 
     // Links to the old blog keep working.
