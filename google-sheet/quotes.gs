@@ -12,7 +12,7 @@ const MAX_REPLIES_PER_DAY = 40 // free Gmail accounts can send about 100 emails 
 
 const HEADERS = [
   'Reference', 'Received', 'Status', 'Assigned to', 'Name', 'Phone', 'WhatsApp', 'Email', 'Service', 'Region',
-  'District', 'Farm size', 'Water source', 'Start', 'Notes', 'Team notes',
+  'District', 'Farm size', 'Water source', 'Start', 'Notes', 'Team notes', 'Language',
 ]
 const STATUSES = ['New', 'Contacted', 'Assessment booked', 'Quoted', 'Won', 'Lost']
 
@@ -45,7 +45,7 @@ function doPost(event) {
     const quote = {}
     const limits = {
       service: 80, region: 40, district: 80, size: 12, unit: 20, water: 40, start: 40, notes: 1500, name: 80,
-      phone: 25, email: 120,
+      phone: 25, email: 120, language: 2,
     }
     Object.keys(limits).forEach((key) => {
       quote[key] = String(data[key] || '').trim().slice(0, limits[key])
@@ -106,6 +106,7 @@ function save_(quote) {
     sheet.appendRow([
       reference, now, 'New', '', quote.name, quote.phone, quote.whatsapp, quote.email, quote.service, quote.region,
       quote.district, quote.size ? `${quote.size} ${quote.unit}` : '', quote.water, quote.start, quote.notes, '',
+      quote.language === 'sw' ? 'Swahili' : 'English',
     ].map(plain_))
     SpreadsheetApp.flush()
     return reference
@@ -125,6 +126,7 @@ function alertTeam_(quote) {
     quote.size && `Farm size: ${quote.size} ${quote.unit}`,
     quote.water && `Water source: ${quote.water}`,
     quote.start && `Start: ${quote.start}`,
+    quote.language === 'sw' && 'Language: Swahili',
     quote.notes && `\nNotes: ${quote.notes}`,
     `\nReply on WhatsApp: ${quote.whatsapp}`,
     `Open the Sheet: ${SpreadsheetApp.getActive().getUrl()}`,
@@ -151,13 +153,22 @@ function replyToCustomer_(quote) {
   const count = day === today ? Number(sent) : 0
   if (count >= MAX_REPLIES_PER_DAY) return
 
-  MailApp.sendEmail(
-    quote.email,
-    `We have your request (${quote.reference})`,
-    [
+  const reply = quote.language === 'sw' ? swahiliReply_(quote.reference) : englishReply_(quote.reference)
+  MailApp.sendEmail(quote.email, reply.subject, reply.lines.join('\n'), {
+    name: COMPANY,
+    replyTo: TEAM_EMAIL.split(',')[0].trim(),
+  })
+  cache.put(seen, '1', 21600)
+  store.setProperty('replies', `${today}|${count + 1}`)
+}
+
+function englishReply_(reference) {
+  return {
+    subject: `We have your request (${reference})`,
+    lines: [
       'Hello,',
       '',
-      `Thank you for asking ${COMPANY} for a quote. Your reference is ${quote.reference}.`,
+      `Thank you for asking ${COMPANY} for a quote. Your reference is ${reference}.`,
       '',
       'Our team will contact you to talk about your land, water and crops. If your project needs one, the next step is a farm assessment on site. After that you receive a clear quote.',
       '',
@@ -166,11 +177,27 @@ function replyToCustomer_(quote) {
       'Asante sana,',
       COMPANY,
       'https://neg-agritech.com',
-    ].join('\n'),
-    { name: COMPANY, replyTo: TEAM_EMAIL.split(',')[0].trim() },
-  )
-  cache.put(seen, '1', 21600)
-  store.setProperty('replies', `${today}|${count + 1}`)
+    ],
+  }
+}
+
+function swahiliReply_(reference) {
+  return {
+    subject: `Tumepokea ombi lako (${reference})`,
+    lines: [
+      'Habari,',
+      '',
+      `Asante kwa kuomba makadirio ya bei kutoka ${COMPANY}. Namba ya ombi lako ni ${reference}.`,
+      '',
+      'Timu yetu itawasiliana nawe kuzungumza kuhusu shamba, maji na mazao yako. Ikiwa mradi wako unahitaji, hatua inayofuata ni tathmini ya shamba. Baada ya hapo utapokea bei iliyo wazi.',
+      '',
+      `Kwa jambo la haraka, tupigie simu au tuandikie WhatsApp: ${PHONE}.`,
+      '',
+      'Asante sana,',
+      COMPANY,
+      'https://neg-agritech.com',
+    ],
+  }
 }
 
 function quoteSheet_() {

@@ -1,13 +1,17 @@
 import { site } from '@/config/site'
+import { quoteText } from '@/data/quoteText'
 import { emailTeam } from './email'
 
-/** The request as text lines, used for the email and the WhatsApp message. */
-export const quoteLines = (form) => [
-  `Service: ${form.service}`,
-  form.region && `Location: ${[form.district, form.region].filter(Boolean).join(', ')}`,
-  form.size && `Farm size: ${form.size} ${form.unit}`,
-  form.water && `Water source: ${form.water}`,
-  form.start && `Start: ${form.start}`,
+const english = quoteText.en.message
+
+/** The request as text lines. `labels` and `translate` put them in the customer's language. */
+export const quoteLines = (form, labels = english, translate = (choice) => choice) => [
+  `${labels.service}: ${translate(form.service)}`,
+  form.region &&
+    `${labels.location}: ${[form.district, translate(form.region)].filter(Boolean).join(', ')}`,
+  form.size && `${labels.size}: ${form.size} ${translate(form.unit)}`,
+  form.water && `${labels.water}: ${translate(form.water)}`,
+  form.start && `${labels.start}: ${translate(form.start)}`,
   form.notes && `\n${form.notes}`,
 ]
 
@@ -41,7 +45,13 @@ export async function sendQuoteRequest(form) {
     phone: form.phone,
     email: form.email,
     topic: form.service,
-    message: ['QUOTE REQUEST', ...quoteLines(form)].filter(Boolean).join('\n'),
+    message: [
+      'QUOTE REQUEST',
+      ...quoteLines(form),
+      form.language === 'sw' && 'Customer language: Swahili',
+    ]
+      .filter(Boolean)
+      .join('\n'),
     source: 'Website quote page',
   })
   return ''

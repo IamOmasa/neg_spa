@@ -32,3 +32,11 @@ Change **Status** when you have contacted someone. **Assigned to** and **Team no
 
 The email address, phone number and reminder time are at the top of the script. After a change, use **Deploy > Manage
 deployments > Edit > New version**. The address stays the same.
+
+## Languages
+
+The page is in English and Swahili. `https://neg-agritech.com/quote?lang=sw` opens it in Swahili, which is useful for
+posters, WhatsApp and Instagram. The automatic reply uses the customer's language. The Sheet keeps the choices in English
+and has a **Language** column.
+
+The wording is in `src/data/quoteText.js`, and the automatic replies are near the end of `google-sheet/quotes.gs`.

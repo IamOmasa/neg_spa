@@ -1,102 +1,124 @@
 <template>
-  <div>
-    <PageHeader eyebrow="Get a quote" title="Tell us about your farm" image="client-drill">
-      It takes about two minutes. We'll contact you with practical next steps, starting with a farm
-      assessment if your project needs one.
+  <div :lang="language">
+    <PageHeader :eyebrow="text.eyebrow" :title="text.title" image="client-drill">
+      {{ text.intro }}
     </PageHeader>
 
     <section class="section">
+      <div class="wrap languages" role="group" aria-label="Language / Lugha">
+        <button
+          v-for="{ code, label } in languages"
+          :key="code"
+          type="button"
+          :lang="code"
+          :aria-pressed="code === language"
+          @click="language = code"
+        >
+          {{ label }}
+        </button>
+      </div>
+
       <div class="wrap layout">
         <div v-if="status === 'sent'" ref="thanks" class="panel thanks" tabindex="-1" role="status">
-          <h2>Asante sana!</h2>
+          <h2>{{ text.thanks }}</h2>
           <p>
-            We have your request and will contact you soon.
+            {{ text.received }}
             <template v-if="reference">
-              Your reference is <b>{{ reference }}</b
+              {{ text.reference }} <b>{{ reference }}</b
               >.
             </template>
           </p>
           <div class="btn-row">
-            <RouterLink class="btn btn-lime" to="/projects">See our projects</RouterLink>
+            <RouterLink class="btn btn-lime" to="/projects">{{ text.projects }}</RouterLink>
             <button class="btn btn-ghost" type="button" @click="status = 'idle'">
-              Send another request
+              {{ text.again }}
             </button>
           </div>
         </div>
 
         <form v-else class="form" @submit.prevent="submit">
-          <h2>Your project</h2>
+          <h2>{{ text.project }}</h2>
           <label>
-            What do you need?
+            {{ text.service }}
             <select v-model="form.service" required>
-              <option value="" disabled>Choose a service</option>
-              <option v-for="name in serviceNames" :key="name">{{ name }}</option>
+              <option value="" disabled>{{ text.chooseService }}</option>
+              <option v-for="name in serviceNames" :key="name" :value="name">
+                {{ translate(name) }}
+              </option>
             </select>
           </label>
           <div class="pair">
             <label>
-              Region
+              {{ text.region }}
               <select v-model="form.region" required>
-                <option value="" disabled>Choose a region</option>
-                <option v-for="region in regions" :key="region">{{ region }}</option>
+                <option value="" disabled>{{ text.chooseRegion }}</option>
+                <option v-for="region in regions" :key="region" :value="region">
+                  {{ translate(region) }}
+                </option>
               </select>
             </label>
             <label>
-              District or village <small>Optional</small>
+              {{ text.district }} <small>{{ text.optional }}</small>
               <input v-model.trim="form.district" maxlength="80" />
             </label>
           </div>
           <div class="pair">
             <label>
-              Farm size <small>Optional</small>
+              {{ text.size }} <small>{{ text.optional }}</small>
               <span class="size">
                 <input v-model.trim="form.size" inputmode="decimal" maxlength="12" />
-                <select v-model="form.unit" aria-label="Unit of farm size">
-                  <option v-for="unit in sizeUnits" :key="unit">{{ unit }}</option>
+                <select v-model="form.unit" :aria-label="text.unit">
+                  <option v-for="unit in sizeUnits" :key="unit" :value="unit">
+                    {{ translate(unit) }}
+                  </option>
                 </select>
               </span>
             </label>
             <label>
-              Water source <small>Optional</small>
+              {{ text.water }} <small>{{ text.optional }}</small>
               <select v-model="form.water">
-                <option value="">Choose one</option>
-                <option v-for="source in waterSources" :key="source">{{ source }}</option>
+                <option value="">{{ text.choose }}</option>
+                <option v-for="source in waterSources" :key="source" :value="source">
+                  {{ translate(source) }}
+                </option>
               </select>
             </label>
           </div>
           <label>
-            When would you like to start? <small>Optional</small>
+            {{ text.start }} <small>{{ text.optional }}</small>
             <select v-model="form.start">
-              <option value="">Choose one</option>
-              <option v-for="time in startTimes" :key="time">{{ time }}</option>
+              <option value="">{{ text.choose }}</option>
+              <option v-for="time in startTimes" :key="time" :value="time">
+                {{ translate(time) }}
+              </option>
             </select>
           </label>
           <label>
-            Anything else we should know? <small>Optional</small>
+            {{ text.notes }} <small>{{ text.optional }}</small>
             <textarea v-model.trim="form.notes" rows="3" maxlength="1500" />
           </label>
 
-          <h2>How we reach you</h2>
+          <h2>{{ text.reach }}</h2>
           <div class="pair">
             <label>
-              Full name
+              {{ text.name }}
               <input v-model.trim="form.name" autocomplete="name" maxlength="80" required />
             </label>
             <label>
-              Phone or WhatsApp
+              {{ text.phone }}
               <input
                 v-model.trim="form.phone"
                 type="tel"
                 autocomplete="tel"
                 placeholder="+255"
                 pattern="[+0-9 \(\)\-]{9,20}"
-                title="A phone number with at least 9 digits"
+                :title="text.phoneHint"
                 required
               />
             </label>
           </div>
           <label>
-            Email <small>Optional</small>
+            {{ text.email }} <small>{{ text.optional }}</small>
             <input v-model.trim="form.email" type="email" autocomplete="email" maxlength="120" />
           </label>
 
@@ -107,32 +129,32 @@
 
           <div class="btn-row">
             <button class="btn btn-forest" type="submit" :disabled="status === 'sending'">
-              {{ status === 'sending' ? 'Sending…' : 'Request my quote' }}
+              {{ status === 'sending' ? text.sending : text.submit }}
             </button>
             <a class="btn btn-line" :href="whatsappLink" target="_blank" rel="noopener">
-              Send on WhatsApp instead
+              {{ text.whatsapp }}
             </a>
           </div>
-          <p class="meta">We only use these details to answer your request.</p>
+          <p class="meta">{{ text.privacy }}</p>
 
           <p v-if="status === 'failed'" class="notice problem" role="alert">
-            <b>Your request was not sent.</b> Nothing you typed is lost: press “Send on WhatsApp
-            instead”, or call us on <a :href="site.phones[0].href">{{ site.phones[0].label }}</a
+            <b>{{ text.failed }}</b> {{ text.failedHelp }}
+            <a :href="site.phones[0].href">{{ site.phones[0].label }}</a
             >.
           </p>
         </form>
 
         <aside>
-          <h2>What happens next</h2>
+          <h2>{{ text.next }}</h2>
           <ol>
-            <li v-for="step in nextSteps" :key="step.title">
+            <li v-for="step in text.steps" :key="step.title">
               <h3>{{ step.title }}</h3>
               <p>{{ step.text }}</p>
             </li>
           </ol>
           <p class="lead">
-            Have a general question?
-            <RouterLink to="/contact">Contact us</RouterLink>
+            {{ text.question }}
+            <RouterLink to="/contact">{{ text.contact }}</RouterLink>
           </p>
         </aside>
       </div>
@@ -142,34 +164,43 @@
 
 <script setup>
 import { computed, nextTick, reactive, ref } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import PageHeader from '@/components/PageHeader.vue'
 import { usePageMeta } from '@/composables/usePageMeta'
 import { site } from '@/config/site'
 import { regions, sizeUnits, startTimes, waterSources } from '@/data/quoteOptions'
+import { languages, quoteText, swahiliChoices } from '@/data/quoteText'
 import { products, services } from '@/data/services'
 import { quoteLines, sendQuoteRequest } from '@/services/quotes'
 import { whatsappTo } from '@/services/whatsapp'
 
-usePageMeta({
-  title: 'Get a quote',
-  description:
-    'Request a quote from NeG AgriTechnologies for a farm survey, borehole, irrigation, greenhouse or farm management in Tanzania.',
-})
+const route = useRoute()
+const router = useRouter()
 
-const nextSteps = [
-  { title: 'We contact you', text: 'By phone or WhatsApp, to understand your land and goals.' },
-  { title: 'We assess the site', text: 'Where needed, we visit and survey the soil and water.' },
-  {
-    title: 'You get a clear quote',
-    text: 'With a bill of materials, so you know what you pay for.',
+// /quote?lang=sw opens the page in Swahili. Phones set to Swahili get it by themselves.
+const language = computed({
+  get() {
+    const asked = route.query.lang
+    if (languages.some(({ code }) => code === asked)) return asked
+    return navigator.language?.startsWith('sw') ? 'sw' : 'en'
   },
-]
+  set: (lang) => router.replace({ query: { ...route.query, lang } }),
+})
+const text = computed(() => quoteText[language.value])
+const translate = (choice) => (language.value === 'sw' && swahiliChoices[choice]) || choice
+
+usePageMeta(() => ({
+  title: text.value.eyebrow,
+  description:
+    language.value === 'sw'
+      ? 'Omba makadirio ya bei kutoka NeG AgriTechnologies: upimaji wa shamba, visima, umwagiliaji, greenhouse na usimamizi wa shamba Tanzania.'
+      : 'Request a quote from NeG AgriTechnologies for a farm survey, borehole, irrigation, greenhouse or farm management in Tanzania.',
+}))
 
 const serviceNames = [...services, ...products].map(({ title }) => title).concat('Not sure yet')
 
 // Service and product links open this page as /quote?service=…
-const { service } = useRoute().query
+const { service } = route.query
 const form = reactive({
   service: serviceNames.includes(service) ? service : '',
   region: '',
@@ -191,16 +222,20 @@ const thanks = ref(null)
 
 const whatsappLink = computed(() =>
   whatsappTo([
-    `Hello ${site.name}, I would like a quote.`,
-    form.name && `Name: ${form.name}`,
-    ...quoteLines({ ...form, service: form.service || 'Not sure yet' }),
+    text.value.message.hello,
+    form.name && `${text.value.message.name}: ${form.name}`,
+    ...quoteLines(
+      { ...form, service: form.service || 'Not sure yet' },
+      text.value.message,
+      translate,
+    ),
   ]),
 )
 
 async function submit() {
   status.value = 'sending'
   try {
-    reference.value = await sendQuoteRequest({ ...form })
+    reference.value = await sendQuoteRequest({ ...form, language: language.value })
     status.value = 'sent'
     // Keep the contact details, in case the visitor sends another request.
     Object.assign(form, { service: '', district: '', size: '', water: '', start: '', notes: '' })
@@ -215,6 +250,29 @@ async function submit() {
 </script>
 
 <style scoped>
+.languages {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+.languages button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  font: 600 15px var(--font-body);
+  cursor: pointer;
+}
+
+.languages button[aria-pressed='true'] {
+  border-color: var(--forest);
+  background: var(--forest);
+  color: #fff;
+}
+
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
