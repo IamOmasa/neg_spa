@@ -7,17 +7,22 @@
 
     <section class="section">
       <div class="wrap grid" style="--min: 260px">
-        <article v-for="service in services" :key="service.title" class="card">
+        <article v-for="service in services" :key="service.slug" class="card">
           <div class="card-photo"><AppImage :name="service.image" /></div>
           <div class="card-body">
-            <h2>{{ service.title }}</h2>
+            <h2>
+              <RouterLink :to="`/services/${service.slug}`">{{ service.title }}</RouterLink>
+            </h2>
             <p>{{ service.summary }}</p>
             <ul>
               <li v-for="point in service.points" :key="point">{{ point }}</li>
             </ul>
-            <RouterLink class="card-link" :to="quote(service.title)"
-              >Request this service →</RouterLink
-            >
+            <div class="card-links">
+              <RouterLink class="card-link" :to="`/services/${service.slug}`"
+                >See details →</RouterLink
+              >
+              <RouterLink class="card-link" :to="quote(service.title)">Get a quote →</RouterLink>
+            </div>
           </div>
         </article>
 
@@ -72,7 +77,8 @@ import { usePageMeta } from '@/composables/usePageMeta'
 import { products, services, steps } from '@/data/services'
 
 usePageMeta({
-  title: 'Services',
+  title: 'Irrigation, Borehole and Greenhouse Services in Tanzania',
+  image: 'rig',
   description:
     'Farm surveys, boreholes and water systems, irrigation, greenhouse and farm management, agronomy and smart hardware in Tanzania.',
 })
@@ -82,6 +88,18 @@ const quote = (service) => ({ path: '/quote', query: { service } })
 </script>
 
 <style scoped>
+.card-body h2 a {
+  text-decoration: none;
+}
+
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+  margin-top: auto;
+}
+
 .card-body h2 {
   font-size: 19px;
   font-weight: 700;

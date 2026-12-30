@@ -32,7 +32,7 @@ onUnmounted(() => window.removeEventListener('scroll', update))
 .back-to-top {
   position: fixed;
   right: 20px;
-  bottom: 20px;
+  bottom: 80px; /* above the WhatsApp button */
   z-index: 44;
   display: grid;
   place-items: center;
@@ -49,7 +49,7 @@ onUnmounted(() => window.removeEventListener('scroll', update))
 @media (max-width: 1100px) {
   .back-to-top {
     right: 14px;
-    bottom: calc(82px + env(safe-area-inset-bottom));
+    bottom: calc(142px + env(safe-area-inset-bottom));
   }
 }
 

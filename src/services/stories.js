@@ -21,6 +21,7 @@ function fromContentful({ sys, fields }) {
     excerpt: fields.excerpt || '',
     category: fields.category || 'KIK Farm',
     published,
+    updated: sys.updatedAt || published,
     dateLabel: fields.period || formatDate(published),
     cover: contentfulImage(fields.thumbnail?.fields?.file?.url),
     content: fields.content,
@@ -35,6 +36,7 @@ function fromBuiltIn(story) {
     excerpt: story.excerpt,
     category: story.category,
     published: story.publishedDate,
+    updated: story.publishedDate,
     dateLabel: story.period,
     cover: localImage(story.cover),
     content: blocksToRichText(story.body, (image, title) => ({

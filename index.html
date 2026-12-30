@@ -3,20 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>NeG AgriTechnologies | Smart farming in Tanzania</title>
-    <meta
-      name="description"
-      content="Farm surveys, water systems, smart irrigation, greenhouse and farm management in Tanzania. Proven at KIK Farm, Dodoma."
-    />
-    <meta name="theme-color" content="#0E3B2E" />
+    <!-- Filled in for each page by usePageMeta(), and in the built files by scripts/prerender.mjs. -->
+    <!--head-->
+    <title>NeG AgriTechnologies</title>
+    <meta name="description" content="" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://neg-agritech.com/" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="NeG AgriTechnologies" />
-    <meta property="og:title" content="NeG AgriTechnologies | Smart farming in Tanzania" />
-    <meta
-      property="og:description"
-      content="Farm surveys, water systems, smart irrigation, greenhouse and farm management in Tanzania. Proven at KIK Farm, Dodoma."
-    />
+    <meta property="og:title" content="NeG AgriTechnologies" />
+    <meta property="og:description" content="" />
+    <meta property="og:url" content="https://neg-agritech.com/" />
     <meta property="og:image" content="https://neg-agritech.com/img/share.jpg" />
+    <script id="page-data" type="application/ld+json"></script>
+    <!--/head-->
+    <meta name="theme-color" content="#0E3B2E" />
+    <meta property="og:site_name" content="NeG AgriTechnologies" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="%BASE_URL%favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" href="%BASE_URL%favicon.png" />
@@ -24,6 +25,20 @@
   </head>
   <body>
     <div id="app"></div>
+    <script>
+      // The hosting answers unknown addresses, such as a story published after the last build,
+      // with the home page. Clear it, so the right page is drawn without showing Home first.
+      // The same goes for links that change a page: ?lang= ?service= ?topic=
+      ;(function () {
+        var app = document.getElementById('app')
+        var path = decodeURI(location.pathname).replace(/(.)\/$/, '$1')
+        if (app.dataset.page !== path || /[?&](lang|service|topic)=/.test(location.search)) {
+          app.textContent = ''
+          app.removeAttribute('data-page')
+        }
+      })()
+    </script>
+    <script id="page-state" type="application/json"></script>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

@@ -16,5 +16,5 @@
 import PageHeader from '@/components/PageHeader.vue'
 import { usePageMeta } from '@/composables/usePageMeta'
 
-usePageMeta({ title: 'Page not found' })
+usePageMeta({ title: 'Page not found', hidden: true })
 </script>

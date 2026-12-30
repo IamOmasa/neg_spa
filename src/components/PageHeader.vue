@@ -6,6 +6,7 @@
       <div class="eyebrow">{{ eyebrow }}</div>
       <h1>{{ title }}</h1>
       <p><slot /></p>
+      <div v-if="$slots.actions" class="btn-row actions"><slot name="actions" /></div>
     </div>
   </header>
 </template>
@@ -58,5 +59,9 @@ p {
   margin-top: 14px;
   color: var(--forest-text);
   font-size: 18px;
+}
+
+.actions {
+  margin-top: 24px;
 }
 </style>

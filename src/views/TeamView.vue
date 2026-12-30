@@ -16,7 +16,7 @@ import TeamGrid from '@/components/TeamGrid.vue'
 import { usePageMeta } from '@/composables/usePageMeta'
 
 usePageMeta({
-  title: 'Team',
+  title: 'Our Team of Engineers and Agronomists',
   description:
     'Meet the engineers, agronomists and farmers behind NeG AgriTechnologies and KIK Farm.',
 })

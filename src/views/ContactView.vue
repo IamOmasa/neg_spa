@@ -112,7 +112,8 @@ import { site } from '@/config/site'
 import { products, services } from '@/data/services'
 
 usePageMeta({
-  title: 'Contact',
+  title: 'Contact Us in Morogoro and Dodoma',
+  image: 'gh-done',
   description:
     'Call, WhatsApp or write to NeG AgriTechnologies to book a farm assessment in Tanzania.',
 })

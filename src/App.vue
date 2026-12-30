@@ -12,6 +12,7 @@
   <AppFooter />
   <AppTabBar />
   <BackToTop />
+  <WhatsAppButton v-if="!['contact', 'quote'].includes(route.name)" />
 </template>
 
 <script setup>
@@ -22,6 +23,7 @@ import AppHeader from '@/components/AppHeader.vue'
 import AppTabBar from '@/components/AppTabBar.vue'
 import BackToTop from '@/components/BackToTop.vue'
 import CtaBand from '@/components/CtaBand.vue'
+import WhatsAppButton from '@/components/WhatsAppButton.vue'
 
 const route = useRoute()
 const main = ref(null)

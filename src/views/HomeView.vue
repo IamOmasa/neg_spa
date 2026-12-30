@@ -10,16 +10,20 @@
           eager
         />
         <div class="hero-text">
-          <span class="tag">Smart agriculture · Tanzania</span>
-          <h1>Smart farming, proven on our own soil</h1>
+          <span class="tag">Smart farming, proven on our own soil</span>
+          <h1>Irrigation, water and greenhouses for farms in Tanzania</h1>
           <p>
-            We find water, design irrigation, build farm infrastructure and manage greenhouses,
-            using methods we first proved at KIK Farm in Dodoma.
+            We find water, install irrigation, build and manage greenhouses, using methods we first
+            proved at KIK Farm in Dodoma.
           </p>
           <div class="btn-row">
-            <RouterLink class="btn btn-lime" to="/services">Explore services</RouterLink>
-            <RouterLink class="btn btn-ghost" to="/quote">Book a farm assessment</RouterLink>
+            <RouterLink class="btn btn-lime" to="/quote">Get a quote</RouterLink>
+            <RouterLink class="btn btn-ghost" to="/services">See our services</RouterLink>
           </div>
+          <p class="proof">
+            Our work includes projects for the Ministry of Agriculture, TARI and Sokoine University
+            of Agriculture.
+          </p>
         </div>
       </section>
 
@@ -81,22 +85,7 @@
         <SectionHeading eyebrow="What we do" title="Everything your farm needs, in one partner">
           <RouterLink class="btn btn-line" to="/services">All services →</RouterLink>
         </SectionHeading>
-        <div class="quick">
-          <RouterLink v-for="service in services" :key="service.title" to="/services">
-            <span class="icon-box"><BaseIcon :name="service.icon" /></span>
-            <span>
-              {{ service.title }}
-              <small>{{ service.summary }}</small>
-            </span>
-          </RouterLink>
-          <RouterLink class="ask" to="/quote">
-            <span class="icon-box"><BaseIcon name="contact" /></span>
-            <span>
-              Not sure where to start?
-              <small>Tell us about your farm and we'll advise.</small>
-            </span>
-          </RouterLink>
-        </div>
+        <ServiceLinks />
       </div>
     </section>
 
@@ -126,18 +115,23 @@
 <script setup>
 import { computed } from 'vue'
 import AppImage from '@/components/AppImage.vue'
-import BaseIcon from '@/components/BaseIcon.vue'
 import RecognitionGrid from '@/components/RecognitionGrid.vue'
 import SectionHeading from '@/components/SectionHeading.vue'
+import ServiceLinks from '@/components/ServiceLinks.vue'
 import StatTile from '@/components/StatTile.vue'
 import StoryGrid from '@/components/StoryGrid.vue'
 import { usePageMeta } from '@/composables/usePageMeta'
 import { useStories } from '@/composables/useStories'
 import { site } from '@/config/site'
-import { services } from '@/data/services'
 import { publicPath } from '@/services/images'
+import { company } from '@/services/structuredData'
 
-usePageMeta({})
+usePageMeta({
+  data: [
+    company,
+    { '@type': 'WebSite', '@id': `${site.url}/#website`, name: site.name, url: `${site.url}/` },
+  ],
+})
 
 // The newest story gets the tile at the top; the next three are listed below.
 const { stories, loading } = useStories()
@@ -226,6 +220,12 @@ const latest = computed(() => stories.value[0])
   font-size: 18px;
 }
 
+.hero-text .proof {
+  margin: 18px 0 0;
+  font-size: 15px;
+  opacity: 0.92;
+}
+
 .stats {
   display: grid;
   gap: 14px;
@@ -276,45 +276,6 @@ const latest = computed(() => stories.value[0])
 .go {
   margin-top: auto;
   font-weight: 700;
-}
-
-.quick {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  gap: 12px;
-}
-
-.quick a {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--card);
-  font-weight: 600;
-  line-height: 1.35;
-  text-decoration: none;
-  transition:
-    border-color 0.15s,
-    transform 0.15s;
-}
-
-.quick a:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-}
-
-.quick small {
-  display: block;
-  margin-top: 3px;
-  color: var(--mute);
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.quick .ask {
-  background: var(--soft);
 }
 
 @media (max-width: 1000px) {

@@ -1,7 +1,8 @@
 # Updating stories with Contentful
 
 The Stories page shows every **published** entry of the `blogPost` content type. Publish in Contentful and refresh the
-website: no code change and no new deployment.
+website: no code change and no new deployment. Google and WhatsApp previews see a new story after the next deployment,
+see [SEO.md](SEO.md).
 
 ## Add a story
 

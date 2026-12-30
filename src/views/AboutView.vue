@@ -53,7 +53,8 @@ import TeamGrid from '@/components/TeamGrid.vue'
 import { usePageMeta } from '@/composables/usePageMeta'
 
 usePageMeta({
-  title: 'About',
+  title: 'About Us: Agricultural Technology Company in Morogoro',
+  image: 'ig-dw',
   description:
     'NeG AgriTechnologies is a Tanzanian agricultural technology and services company, incorporated in 2022.',
 })

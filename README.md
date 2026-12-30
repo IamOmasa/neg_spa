@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-`npm run build` writes the site to `dist/`. `npm run lint` and `npm run format` tidy the code.
+`npm run build` writes the site to `dist/`, with every page as complete HTML, see [docs/SEO.md](docs/SEO.md). `npm run lint` and `npm run format` tidy the code.
 
 `.env` and the hosting dashboard both need `VITE_CONTENTFUL_SPACE_ID`, `VITE_CONTENTFUL_ACCESS_TOKEN`,
 `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID` and `VITE_EMAILJS_PUBLIC_KEY`. The hosting must serve `index.html` for unknown
@@ -24,6 +24,7 @@ paths so links such as `/stories/our-first-greenhouse` open directly.
 | Stories                            | Contentful, see [docs/STORIES.md](docs/STORIES.md)   |
 | Projects                           | Contentful, see [docs/PROJECTS.md](docs/PROJECTS.md) |
 | Quote requests                     | See [docs/QUOTES.md](docs/QUOTES.md)                 |
+| Service pages                      | `src/data/servicePages.js`                           |
 | Phone, email, app link             | `src/config/site.js`                                 |
 | Menu                               | `src/config/navigation.js`                           |
 | Services, products, team, timeline | `src/data/`                                          |
@@ -32,5 +33,5 @@ paths so links such as `/stories/our-first-greenhouse` open directly.
 
 ## Photos
 
-`<AppImage name="gh-done" />` uses `public/img/gh-done.webp` (1440 px wide) and `gh-done-640.webp` (640 px, for phones),
+`<AppImage name="gh-done" />` uses `public/img/gh-done.webp` (1200 px wide) and `gh-done-640.webp` (640 px, for phones),
 so add both sizes. Photos in Contentful are resized automatically.

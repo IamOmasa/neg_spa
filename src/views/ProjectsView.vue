@@ -65,15 +65,16 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, ref } from 'vue'
 import AppImage from '@/components/AppImage.vue'
 import PageHeader from '@/components/PageHeader.vue'
 import SectionHeading from '@/components/SectionHeading.vue'
 import { usePageMeta } from '@/composables/usePageMeta'
-import { loadProjects } from '@/services/projects'
+import { useProjects } from '@/composables/useProjects'
 
 usePageMeta({
-  title: 'Projects',
+  title: 'Irrigation, Greenhouse and Water Projects in Tanzania',
+  image: 'cgh-rows',
   description:
     'Greenhouses, smart irrigation, fish ponds, orchards, boreholes and tank towers delivered or managed by NeG in Tanzania.',
 })
@@ -106,8 +107,7 @@ const greenhouses = [
 ]
 
 const ALL = 'All projects'
-const projects = ref([])
-const loading = ref(true)
+const { projects, loading } = useProjects()
 const active = ref(ALL)
 
 // The filter buttons follow the categories in use, so a new one needs no code.
@@ -118,11 +118,6 @@ const categories = computed(() => [
 const visible = computed(() =>
   projects.value.filter(({ category }) => active.value === ALL || category === active.value),
 )
-
-onMounted(async () => {
-  projects.value = await loadProjects()
-  loading.value = false
-})
 </script>
 
 <style scoped>

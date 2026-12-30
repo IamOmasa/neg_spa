@@ -1,6 +1,6 @@
 <template>
   <div class="page">
-    <article v-if="story" class="article">
+    <article v-if="story?.content" class="article">
       <AppImage
         v-if="story.cover"
         class="cover"
@@ -35,7 +35,9 @@
       </div>
     </article>
 
-    <div v-else-if="loading" class="article loading" role="status">Loading story…</div>
+    <div v-else-if="loading || (story && !failed)" class="article loading" role="status">
+      Loading story…
+    </div>
 
     <div v-else class="article missing">
       <h1>{{ failed ? 'This story could not be loaded' : 'We could not find that story' }}</h1>
@@ -52,12 +54,13 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { computed, onMounted, ref } from 'vue'
 import AppImage from '@/components/AppImage.vue'
 import RichText from '@/components/RichText'
 import { usePageMeta } from '@/composables/usePageMeta'
 import { useStories } from '@/composables/useStories'
+import { site } from '@/config/site'
+import { breadcrumbs } from '@/services/structuredData'
 
 const props = defineProps({ slug: { type: String, required: true } })
 
@@ -70,19 +73,43 @@ const newer = computed(() => stories.value[index.value - 1])
 const older = computed(() => stories.value[index.value + 1])
 const linkTo = ({ slug }) => ({ name: 'story', params: { slug } })
 
-usePageMeta(() =>
-  story.value
-    ? { title: story.value.title, description: story.value.excerpt }
-    : { title: 'Stories from the field' },
-)
+const pageUrl = computed(() => `${site.url}/stories/${props.slug}`)
+
+usePageMeta(() => {
+  if (!story.value) return { title: 'Stories from the field', hidden: !loading.value }
+  const { title, excerpt, cover, published, updated } = story.value
+  const image = cover?.share
+  return {
+    title,
+    description: excerpt,
+    image,
+    type: 'article',
+    data: [
+      {
+        '@type': 'BlogPosting',
+        headline: title,
+        description: excerpt,
+        image,
+        datePublished: published,
+        dateModified: updated,
+        mainEntityOfPage: pageUrl.value,
+        author: { '@type': 'Organization', name: site.name, url: `${site.url}/` },
+        publisher: { '@type': 'Organization', name: site.name, url: `${site.url}/` },
+      },
+      breadcrumbs([
+        ['Stories', '/stories'],
+        [title, `/stories/${props.slug}`],
+      ]),
+    ],
+  }
+})
 
 const copied = ref(false)
-const shareLabel = navigator.share ? 'Share…' : 'Copy link'
+const shareLabel = ref('Copy link')
+onMounted(() => {
+  if (navigator.share) shareLabel.value = 'Share…'
+})
 
-const router = useRouter()
-const pageUrl = computed(
-  () => new URL(router.resolve(linkTo(props)).href, window.location.href).href,
-)
 const whatsappLink = computed(
   () => `https://wa.me/?text=${encodeURIComponent(`${story.value.title}\n${pageUrl.value}`)}`,
 )

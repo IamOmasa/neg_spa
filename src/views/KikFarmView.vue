@@ -77,7 +77,8 @@ import { site } from '@/config/site'
 import { facts, milestones } from '@/data/kikFarm'
 
 usePageMeta({
-  title: 'KIK Farm',
+  title: 'KIK Farm, a Smart Farm in Dodoma',
+  image: 'harvest-field',
   description:
     'KIK Farm in Dodoma is the living lab where NeG tests smart irrigation, greenhouses and crop protocols.',
 })

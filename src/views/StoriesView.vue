@@ -23,7 +23,8 @@ import { usePageMeta } from '@/composables/usePageMeta'
 import { useStories } from '@/composables/useStories'
 
 usePageMeta({
-  title: 'Stories from the field',
+  title: 'Stories from KIK Farm, Dodoma',
+  image: 'habanero-pile',
   description:
     'How KIK Farm in Dodoma was built: water, first crops, greenhouses, harvests and honest lessons.',
 })

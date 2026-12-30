@@ -163,7 +163,7 @@
 </template>
 
 <script setup>
-import { computed, nextTick, reactive, ref } from 'vue'
+import { computed, nextTick, onMounted, reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import PageHeader from '@/components/PageHeader.vue'
 import { usePageMeta } from '@/composables/usePageMeta'
@@ -178,11 +178,15 @@ const route = useRoute()
 const router = useRouter()
 
 // /quote?lang=sw opens the page in Swahili. Phones set to Swahili get it by themselves.
+const phoneLanguage = ref('en')
+onMounted(() => {
+  if (navigator.language?.startsWith('sw')) phoneLanguage.value = 'sw'
+})
 const language = computed({
   get() {
     const asked = route.query.lang
     if (languages.some(({ code }) => code === asked)) return asked
-    return navigator.language?.startsWith('sw') ? 'sw' : 'en'
+    return phoneLanguage.value
   },
   set: (lang) => router.replace({ query: { ...route.query, lang } }),
 })
@@ -190,7 +194,8 @@ const text = computed(() => quoteText[language.value])
 const translate = (choice) => (language.value === 'sw' && swahiliChoices[choice]) || choice
 
 usePageMeta(() => ({
-  title: text.value.eyebrow,
+  title: language.value === 'sw' ? text.value.eyebrow : 'Get a Quote for Your Farm Project',
+  image: 'client-drill',
   description:
     language.value === 'sw'
       ? 'Omba makadirio ya bei kutoka NeG AgriTechnologies: upimaji wa shamba, visima, umwagiliaji, greenhouse na usimamizi wa shamba Tanzania.'

@@ -33,8 +33,8 @@
       <div>
         <h2>Services</h2>
         <ul>
-          <li v-for="service in services" :key="service.title">
-            <RouterLink to="/services">{{ service.title }}</RouterLink>
+          <li v-for="service in services" :key="service.slug">
+            <RouterLink :to="`/services/${service.slug}`">{{ service.title }}</RouterLink>
           </li>
         </ul>
       </div>

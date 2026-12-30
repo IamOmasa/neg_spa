@@ -1,8 +1,10 @@
-// Shown on Home, Services, the footer and the contact form.
+// Shown on Home, Services, the footer and the contact form. `slug` is the page's address,
+// /services/<slug>; the text of that page is in servicePages.js.
 export const services = [
   {
     icon: 'survey',
     image: 'client-drill',
+    slug: 'farm-survey',
     title: 'Farm survey and site assessment',
     summary: 'Know your land before you invest.',
     points: [
@@ -15,6 +17,7 @@ export const services = [
   {
     icon: 'drop',
     image: 'rig',
+    slug: 'water-systems',
     title: 'Water systems',
     summary: 'Reliable water is the start of everything.',
     points: [
@@ -26,6 +29,7 @@ export const services = [
   {
     icon: 'drip',
     image: 'new-habanero',
+    slug: 'irrigation',
     title: 'Irrigation design and installation',
     summary: 'Systems sized to your crop, soil and water.',
     points: [
@@ -37,6 +41,7 @@ export const services = [
   {
     icon: 'house',
     image: 'cgh-rows',
+    slug: 'greenhouse-management',
     title: 'Greenhouse and farm management',
     summary: 'We run production for owners, from nursery to market.',
     points: [
@@ -48,6 +53,7 @@ export const services = [
   {
     icon: 'people',
     image: 'gh-planting',
+    slug: 'agronomy',
     title: 'Extension and agronomy',
     summary: 'On-farm advice from agronomists who grow commercially.',
     points: ['Crop protocols proven at KIK Farm', 'Variety trials', 'Training at KIK Farm'],
@@ -55,6 +61,7 @@ export const services = [
   {
     icon: 'build',
     image: 'tank-tower',
+    slug: 'farm-infrastructure',
     title: 'Farm infrastructure',
     summary: 'Planned with a clear bill of materials.',
     points: [
@@ -66,6 +73,7 @@ export const services = [
   {
     icon: 'fish',
     image: 'ig-fishpond',
+    slug: 'smart-aquaculture',
     title: 'Smart aquaculture',
     summary: 'Digital fish ponds with sensor monitoring and automated aeration.',
     points: ['Water-quality monitoring', 'Automated aeration, NeG Timer'],

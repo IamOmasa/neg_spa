@@ -1,17 +1,35 @@
-import { toValue, watchEffect } from 'vue'
-import { site } from '@/config/site'
+import { toValue, useSSRContext, watchEffect } from 'vue'
+import { useRoute } from 'vue-router'
+import { pageHead } from '@/services/head'
 
-const setMeta = (selector, value) =>
-  document.head.querySelector(selector)?.setAttribute('content', value)
+const set = (selector, attribute, value) =>
+  document.head.querySelector(selector)?.setAttribute(attribute, value)
 
-/** Sets the browser tab title and the description used by search engines. */
+function updateDocument(head) {
+  document.title = head.title
+  set('meta[name="description"]', 'content', head.description)
+  set('meta[name="robots"]', 'content', head.hidden ? 'noindex' : 'index, follow')
+  set('link[rel="canonical"]', 'href', head.url)
+  set('meta[property="og:type"]', 'content', head.type)
+  set('meta[property="og:title"]', 'content', head.title)
+  set('meta[property="og:description"]', 'content', head.description)
+  set('meta[property="og:url"]', 'content', head.url)
+  set('meta[property="og:image"]', 'content', head.image)
+  document.getElementById('page-data').textContent = head.data ? JSON.stringify(head.data) : ''
+}
+
+/**
+ * Title, description and share photo of a page, for search engines and link previews.
+ * Fields: title, description, image (a name in public/share or a full address),
+ * type, data (schema.org items) and hidden (keep the page out of search results).
+ */
 export function usePageMeta(source) {
-  watchEffect(() => {
-    const { title, description = site.description } = toValue(source)
-    const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Smart farming in Tanzania`
-    document.title = fullTitle
-    setMeta('meta[name="description"]', description)
-    setMeta('meta[property="og:title"]', fullTitle)
-    setMeta('meta[property="og:description"]', description)
-  })
+  const route = useRoute()
+  if (import.meta.env.SSR) {
+    useSSRContext().head = pageHead(toValue(source), route.path)
+    return
+  }
+  // The address this page was opened with, also while it fades out.
+  const path = route.path.replace(/(.)\/$/, '$1')
+  watchEffect(() => updateDocument(pageHead(toValue(source), path)))
 }

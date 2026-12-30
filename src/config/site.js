@@ -1,9 +1,11 @@
 // One place for the details that appear across the site.
 export const site = {
   name: 'NeG AgriTechnologies',
+  // Title of the home page in Google and link previews.
+  tagline: 'Irrigation, Water and Greenhouses for Farms in Tanzania',
   url: 'https://neg-agritech.com',
   description:
-    'Farm surveys, water systems, smart irrigation, greenhouse and farm management in Tanzania. Proven at KIK Farm, Dodoma.',
+    'Farm surveys, boreholes, drip irrigation, greenhouse and farm management in Tanzania, proven on our own KIK Farm in Dodoma. Ask for a quote.',
   phones: [
     { label: '+255 620 157 239', href: 'tel:+255620157239' },
     { label: '+255 758 907 311', href: 'tel:+255758907311' },
@@ -20,7 +22,8 @@ export const site = {
 
   // Web app address of the Google Sheet that collects quote requests, see docs/QUOTES.md.
   // While this is empty, requests are emailed to the team instead.
-  quoteEndpoint: 'https://script.google.com/macros/s/AKfycbyMVR_j0LZiHsBuQveaLUEp-3iCpwcsa_pLxUpOIul2iu5LnyuJfDjZCSsWyd0b_SA/exec',
+  quoteEndpoint:
+    'https://script.google.com/macros/s/AKfycbyMVR_j0LZiHsBuQveaLUEp-3iCpwcsa_pLxUpOIul2iu5LnyuJfDjZCSsWyd0b_SA/exec',
 
   // true  = show the stories in src/data/builtInStories.js next to the Contentful ones
   // false = Contentful only. Switch to false after importing them into Contentful.
