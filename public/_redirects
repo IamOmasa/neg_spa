@@ -1,3 +1,4 @@
+/blog-single  /stories/kik-farms-new-generation-of-farms-and-technologies-in-africa  301
 /blog    /stories         301
 /blog/*  /stories/:splat  301
 /*       /index.html      200
