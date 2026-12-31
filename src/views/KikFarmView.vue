@@ -27,7 +27,9 @@
           </p>
           <div class="btn-row">
             <RouterLink class="btn btn-forest" to="/stories">Read the stories</RouterLink>
-            <a class="btn btn-line" :href="site.kikFarmApp">KIK Farm Manage app →</a>
+            <a class="btn btn-line" :href="site.kikFarmApp" target="_blank" rel="noopener"
+              >KIK Farm Manage app →</a
+            >
           </div>
         </div>
       </div>

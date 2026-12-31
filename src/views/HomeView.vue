@@ -57,7 +57,7 @@
         </div>
       </RouterLink>
 
-      <a class="tile app" :href="site.kikFarmApp">
+      <a class="tile app" :href="site.kikFarmApp" target="_blank" rel="noopener">
         <img :src="publicPath('img/kik-logo.png')" alt="KIK Farm" width="84" height="40" />
         <span>
           <b>KIK Farm Manage app</b>

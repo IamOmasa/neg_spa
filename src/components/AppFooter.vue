@@ -49,7 +49,7 @@
             <a :href="`mailto:${site.email}`">{{ site.email }}</a>
           </li>
           <li>{{ site.office }}</li>
-          <li><a :href="site.kikFarmApp">KIK Farm Manage app</a></li>
+          <li><a :href="site.kikFarmApp" target="_blank" rel="noopener">KIK Farm Manage app</a></li>
         </ul>
       </div>
     </div>
